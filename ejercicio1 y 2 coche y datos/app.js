@@ -1,36 +1,33 @@
-// 1. Carga de datos del objeto Coche
-const Coche = {
-    marca: prompt("Ingrese Marca:"),
-    modelo: prompt("Ingrese Modelo:"),
-    anio: parseInt(prompt("Ingrese Año:")),
-    color: prompt("Ingrese Color:"),
-    estado: prompt("Ingrese Estado:"),
-    precio: prompt("Ingrese Precio:"),
-    // Método para la edad (Punto 2)
-    calcEdad: function() {
-        return new Date().getFullYear() - this.anio;
+function crearAuto() {
+    //valores de los inputs
+    const marca = document.getElementById('marca').value;
+    const modelo = document.getElementById('modelo').value;
+    const anio = document.getElementById('anio').value;
+
+    // Validación simple
+    if (marca === "" || modelo === "" || anio === "") {
+        alert("Por favor, completa todos los campos del vehículo.");
+        return;
     }
-};
 
-// 2. Referencia al contenedor
-const contenedor = document.getElementById('resultado');
+    // 2. CREACIÓN DEL OBJETO
+    const miAuto = {
+        marca: marca,
+        modelo: modelo,
+        anio: anio,
+        
+        describir: function() {
+            return `Tu vehículo es un <strong>${this.marca} ${this.modelo}</strong> del año <strong>${this.anio}</strong>.`;
+        }
+    };
 
+    // 3. Mostrar el resultado en el HTML
+    const contenedor = document.getElementById('resultado-auto');
+    const detalle = document.getElementById('detalle-auto');
 
-contenedor.innerHTML = `
-    <div class="text-center">
-        <img src="auto.jpg" class="img-fluid mb-4 shadow-sm" style="border-radius: 15px; max-height: 200px;">
-    </div>
-
-    <div class="list-group shadow-sm">
-        <div class="list-group-item"><strong>Marca:</strong> ${Coche.marca}</div>
-        <div class="list-group-item"><strong>Modelo:</strong> ${Coche.modelo}</div>
-        <div class="list-group-item"><strong>Año:</strong> ${Coche.anio}</div>
-        <div class="list-group-item"><strong>Color:</strong> ${Coche.color}</div>
-        <div class="list-group-item"><strong>Estado:</strong> ${Coche.estado}</div>
-        <div class="list-group-item bg-light text-primary">
-            <h5><strong>Precio:</strong> $${Coche.precio}</h5>
-        </div>
-    </div>
+    detalle.innerHTML = miAuto.describir();
+    contenedor.classList.remove('d-none'); // Hacemos aparecer el cuadro azul
     
-    <h3 class="text-center mt-4 text-secondary">Antigüedad: ${Coche.calcEdad()} años</h3>
-`;
+    // Animación de feedback
+    contenedor.style.animation = "pulse 0.5s";
+}

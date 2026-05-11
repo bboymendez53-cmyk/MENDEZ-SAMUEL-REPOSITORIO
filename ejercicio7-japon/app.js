@@ -5,7 +5,7 @@ const JapanCitys = [
     { nombre: "Kioto", poblacion: "1.4M", area: "827km²", img: "kioto.jpg", altitud: "50m", clima: "Templado" },
     { nombre: "Hiroshima", poblacion: "1.2M", area: "900km²", img: "hiroshima.jpg", altitud: "3m", clima: "Húmedo" },
     { nombre: "Sapporo", poblacion: "1.9M", area: "1121km²", img: "sapporo.jpg", altitud: "29m", clima: "Frío" },
-    { nombre: "Yokohama", poblacion: "3.96M", area: "437.38km²", img: "japan_Yokohama.jpg", altitud: " 5-22m", clima: "Húmedo" }
+    { nombre: "Yokohama", poblacion: "3.96M", area: "437.38km²", img: "Japan_Yokohama.jpg", altitud: " 5-22m", clima: "Húmedo" }
 ];
 
 let html = '<div class="row text-start">';

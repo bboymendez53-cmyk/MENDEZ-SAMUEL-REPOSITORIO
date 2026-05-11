@@ -1,25 +1,50 @@
-// 6) Gestión de Biblioteca [cite: 23]
-const LibrosTotales = [];
+// 1. Array de objetos inicial (Consigna: Colección de objetos)
+let biblioteca = [
+    { titulo: "El Aleph", autor: "Jorge Luis Borges" },
+    { titulo: "Cien años de soledad", autor: "Gabriel García Márquez" }
+];
 
-// Cargamos dos libros para el ejemplo
-for(let i = 0; i < 2; i++) {
-    LibrosTotales.push({
-        titulo: prompt("Título del libro:"),
-        autor: prompt("Autor:"),
-        genero: prompt("Género:"),
-        anio: prompt("Año:")
+// 2. Función para mostrar los libros en el HTML (usando ul)
+function renderizarBiblioteca() {
+    const lista = document.getElementById('lista-libros');
+    lista.innerHTML = ""; // Limpiamos la lista antes de volver a dibujar
+
+    biblioteca.forEach((libro, index) => {
+        lista.innerHTML += `
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <div>
+                    <strong>${libro.titulo}</strong> - ${libro.autor}
+                </div>
+                <button onclick="eliminarLibro(${index})" class="btn btn-sm btn-danger">Eliminar</button>
+            </li>`;
     });
 }
 
-// Mostrar en listas desordenadas (ul)
-let listado = "";
-LibrosTotales.forEach(l => {
-    listado += `
-        <ul class="list-group mb-4 shadow-sm">
-            <li class="list-group-item active bg-primary">${l.titulo}</li>
-            <li class="list-group-item">Autor: ${l.autor}</li>
-            <li class="list-group-item">Género: ${l.genero}</li>
-            <li class="list-group-item">Publicado: ${l.anio}</li>
-        </ul>`;
-});
-document.getElementById('resultado').innerHTML = listado;
+// 3. Función para agregar un nuevo objeto libro
+function agregarLibro() {
+    const t = document.getElementById('titulo').value;
+    const a = document.getElementById('autor').value;
+
+    if (t === "" || a === "") {
+        alert("Por favor, completa ambos campos.");
+        return;
+    }
+
+    //nuevo objeto y lo metemos al array
+    const nuevoLibro = { titulo: t, autor: a };
+    biblioteca.push(nuevoLibro);
+
+    // Limpiamos los inputs y actualizamos la vista
+    document.getElementById('titulo').value = "";
+    document.getElementById('autor').value = "";
+    renderizarBiblioteca();
+}
+
+// 4. Función para eliminar
+function eliminarLibro(index) {
+    biblioteca.splice(index, 1);
+    renderizarBiblioteca();
+}
+
+// Llamamos a la función
+renderizarBiblioteca();
